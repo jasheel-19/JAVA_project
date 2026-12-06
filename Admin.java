@@ -2,8 +2,12 @@ import java.time.LocalDate;
 import java.util.List;
 
 public class Admin {
-    private static final String USERNAME = "admin";
-    private static final String PASSWORD = "admin123";
+    // username -> password. Add or remove admins here.
+    private static final java.util.Map<String, String> ADMINS = java.util.Map.of(
+            "admin", "admin123",
+            "pranav", "pranav123",
+            "jasheel", "jasheel123"
+    );
     private static final int MAX_LOGIN_ATTEMPTS = 3;
 
     private final Hotel hotel;
@@ -19,7 +23,7 @@ public class Admin {
     // ================= Authentication =================
 
     public boolean authenticate(String user, String pass) {
-        return USERNAME.equals(user) && PASSWORD.equals(pass);
+        return ADMINS.containsKey(user) && ADMINS.get(user).equals(pass);
     }
 
     public boolean login() {

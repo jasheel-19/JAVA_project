@@ -1,3 +1,5 @@
 *.class
 *.jar
 .DS_Store
+out/
+lib/

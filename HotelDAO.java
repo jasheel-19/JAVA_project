@@ -11,11 +11,17 @@ import java.util.Map;
 
 /** Data access object: every SQL statement for the hotel lives in this class. */
 public class HotelDAO {
-    // ---- EDIT THESE THREE LINES to match your MySQL setup ----
-    private static final String URL =
-            "jdbc:mysql://localhost:3306/hotel_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
-    private static final String USER = "root";
-    private static final String PASSWORD = "";
+    // ---- MySQL login. Override with the DB_URL / DB_USER / DB_PASSWORD environment variables,
+    // ---- or edit the defaults below to match your local MySQL setup.
+    private static final String URL = env("DB_URL",
+            "jdbc:mysql://localhost:3306/hotel_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC");
+    private static final String USER = env("DB_USER", "root");
+    private static final String PASSWORD = env("DB_PASSWORD", "");
+
+    private static String env(String name, String fallback) {
+        String v = System.getenv(name);
+        return (v == null || v.isEmpty()) ? fallback : v;
+    }
 
     private static final String UPSERT_ROOM =
             "INSERT INTO rooms (room_number, category, is_ac, max_occupancy, price_per_night, status, is_active) "
